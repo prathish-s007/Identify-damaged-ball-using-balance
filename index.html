@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Damaged Ball Detection - Brute Force</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Damaged Ball Detection</h1>
+      <p>Brute Force Simulation using Two-Pan Balance</p>
+    </header>
+
+    <section class="controls">
+      <div class="input-group">
+        <label for="numBalls">Number of Balls</label>
+        <input type="number" id="numBalls" min="3" max="20" value="8" />
+      </div>
+
+      <div class="input-group">
+        <label for="damagedIndex">Damaged Ball Position</label>
+        <input type="number" id="damagedIndex" min="1" max="20" value="5" />
+      </div>
+
+      <div class="input-group">
+        <label for="damageType">Damaged Ball Type</label>
+        <select id="damageType">
+          <option value="heavier">Heavier</option>
+          <option value="lighter">Lighter</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button onclick="generateBalls()">Generate Balls</button>
+        <button onclick="runBruteForce()">Run Brute Force</button>
+        <button onclick="randomSetup()">Random Setup</button>
+        <button onclick="resetProject()">Reset</button>
+      </div>
+    </section>
+
+    <section class="info-cards">
+      <div class="card">
+        <h3>Algorithm</h3>
+        <p>Brute Force</p>
+      </div>
+      <div class="card">
+        <h3>Worst Case Time Complexity</h3>
+        <p>O(n)</p>
+      </div>
+      <div class="card">
+        <h3>Space Complexity</h3>
+        <p>O(1)</p>
+      </div>
+    </section>
+
+    <section class="balls-section">
+      <h2>Ball Set</h2>
+      <div id="ballsContainer" class="balls-container"></div>
+    </section>
+
+    <section class="balance-section">
+      <h2>Two-Pan Balance</h2>
+      <div class="balance">
+        <div class="pan">
+          <h3>Left Pan</h3>
+          <div id="leftPan" class="pan-ball"></div>
+        </div>
+        <div class="beam">⚖️</div>
+        <div class="pan">
+          <h3>Right Pan</h3>
+          <div id="rightPan" class="pan-ball"></div>
+        </div>
+      </div>
+      <div id="comparisonResult" class="comparison-result">No comparison yet.</div>
+    </section>
+
+    <section class="log-section">
+      <h2>Comparison Steps</h2>
+      <div id="logBox" class="log-box"></div>
+    </section>
+
+    <section class="result-section">
+      <h2>Final Result</h2>
+      <div id="resultBox" class="result-box">
+        Click <b>Generate Balls</b> and then <b>Run Brute Force</b>.
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
